@@ -24,26 +24,26 @@ const musicsList = [
     {
         id: 0,
         name: "مسعود صادقلو -  تراپیست",
-        img: "./images/Masoud-Sadeghloo-Therapist.jpg",
-        audio: "./audios/Masoud Sadeghloo - Therapist (128).mp3",
+        img: "./public/images/Masoud-Sadeghloo-Therapist.jpg",
+        audio: "./public/audios/Masoud Sadeghloo - Therapist (128).mp3",
     },
     {
         id: 1,
         name: "مجید رضوی - تولد",
-        img: "./images/Majid-Razavi-Tavalod-.jpg",
-        audio: "./audios/Majid Razavi - Tavalod (128).mp3",
+        img: "./public/images/Majid-Razavi-Tavalod-.jpg",
+        audio: "./public/audios/Majid Razavi - Tavalod (128).mp3",
     },
     {
         id: 2,
         name: "پدرام رحیمی - یک هیچ",
-        img: "./images/Pedram-Rahimi-Yek-Hich.jpg",
-        audio: "./audios/Pedram Rahimi - Yek Hich (128).mp3",
+        img: "./public/images/Pedram-Rahimi-Yek-Hich.jpg",
+        audio: "./public/audios/Pedram Rahimi - Yek Hich (128).mp3",
     },
     {
         id: 3,
         name: "عرفان تهماسپی - امشب",
-        img: "./images/Erfan-Tahmasbi-Emshab.jpg",
-        audio: `./audios/Erfan Tahmasbi - Emshab (128).mp3`,
+        img: "./public/images/Erfan-Tahmasbi-Emshab.jpg",
+        audio: "./public/audios/Erfan Tahmasbi - Emshab (128).mp3",
     },
 ];
 
@@ -173,7 +173,6 @@ function coverHandler() {
         if (item.querySelector(".play-cover").classList.contains("hidden")) {
             item.querySelector(".pause-cover").classList.add("hidden");
             item.querySelector(".play-cover").classList.remove("hidden");
-            console.log("gg");
         }
 
         if (
@@ -182,7 +181,7 @@ function coverHandler() {
         ) {
             item.querySelector(".pause-cover").classList.remove("hidden");
             item.querySelector(".play-cover").classList.add("hidden");
-            console.log("ggg");
+
         } else if (
             audio.dataset.info === item.dataset.musicsrc &&
             isPlayin === true
