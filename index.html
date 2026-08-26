@@ -6,18 +6,66 @@
         <title>tailwindcss</title>
         <link rel="stylesheet" href="./src/output.css" />
     </head>
-    <body class="h-screen bg-gray-400" onload="allmusicHandler()">
+    <body onload="allmusicHandler()" class="h-screen bg-gray-400">
+        <!-- project add svgs -->
+
+        <svg class="hidden">
+            <symbol
+                id="play-icon"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+                stroke="currentColor"
+            >
+                <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.347a1.125 1.125 0 0 1 0 1.972l-11.54 6.347a1.125 1.125 0 0 1-1.667-.986V5.653Z"
+                />
+            </symbol>
+            <symbol
+                id="pause-icon"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+                stroke="currentColor"
+            >
+                <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M15.75 5.25v13.5m-7.5-13.5v13.5"
+                />
+            </symbol>
+        </svg>
+
         <div class="container px-5">
             <h1 class="text-3xl text-center text-white my-5">music player</h1>
+
+            <!-- start main musics part -->
+
             <section class="musics flex flex-wrap gap-y-3 justify-around">
                 <!--////////////// loaded from js ///////////////-->
             </section>
-            <section class="favorite mt-5">
+
+            <!-- finish main musics part -->
+
+            <!-- start favorite musics part -->
+
+            <section class="favorite mt-5 pb-25">
                 <div class="size-7 bg-green-300 rounded-full mb-5"></div>
                 <div
                     class="favorite-container flex flex-wrap gap-y-3 justify-around"
-                ></div>
+                >
+                    <!--///////////////// loaded from js /////////////////// -->
+                </div>
             </section>
+
+            <!-- finish favorite musics part -->
+
+            <!-- start progres handler -->
+
             <section
                 class="controls bg-gray-300 backdrop-blur-50 fixed bottom-0 left-0 right-0"
             >
@@ -106,6 +154,8 @@
                     </div>
                 </div>
             </section>
+
+            <!-- finish progres handler -->
         </div>
 
         <script src="./public/app.js"></script>
