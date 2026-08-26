@@ -61,10 +61,10 @@ function allmusicHandler() {
                     id="${item.id}"
                 >
                     <div
-                        class="music-cover bg-green-400/40 size-12 md:size-15 rounded-full absolute inset-0 mx-auto my-auto flex items-center justify-end active:scale-120 transition-all duration-300"
+                        class="music-cover bg-green-400/40 size-12 md:size-15 rounded-full absolute inset-0 mx-auto my-auto grid active:scale-120 transition-all duration-300"
                     >
                         <svg
-                            class="play-cover size-11 md:size-14 text-white pointer-events-none"
+                            class="play-cover justify-self-end self-center size-11 md:size-14 text-white pointer-events-none"
                         >
                             <use
                                 href="#play-icon"
@@ -72,7 +72,7 @@ function allmusicHandler() {
                             ></use>
                         </svg>
                         <svg
-                            class="pause-cover size-12 text-white hidden pointer-events-none"
+                            class="pause-cover justify-self-center self-center size-11 md:size-14 text-white hidden pointer-events-none"
                         >
                             <use
                                 href="#pause-icon"
@@ -250,10 +250,10 @@ function favoriteHandler(id) {
                         id="${item.id}"
                     >
                         <div
-                            class="music-cover bg-blue-400/40 size-12 md:size-15 rounded-full absolute inset-0 mx-auto my-auto flex items-center justify-end active:scale-120 transition-all duration-300"
+                            class="music-cover bg-blue-400/40 size-12 md:size-15 rounded-full absolute inset-0 mx-auto my-auto grid active:scale-120 transition-all duration-300"
                         >
                             <svg
-                                class="play-cover size-11 md:size-14 text-white pointer-events-none"
+                                class="play-cover size-11 md:size-14 text-white pointer-events-none self-center justify-self-end"
                             >
                                 <use
                                     href="#play-icon"
@@ -261,7 +261,7 @@ function favoriteHandler(id) {
                                 ></use>
                             </svg>
                             <svg
-                                class="pause-cover size-12 text-white hidden pointer-events-none"
+                                class="pause-cover size-12 text-white hidden pointer-events-none self-center justify-self-center"
                             >
                                 <use
                                     href="#pause-icon"
