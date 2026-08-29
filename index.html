@@ -38,6 +38,18 @@
                     d="M15.75 5.25v13.5m-7.5-13.5v13.5"
                 />
             </symbol>
+            <symbol
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 16 16"
+                fill="currentColor"
+                id="arrow"
+            >
+                <path
+                    fill-rule="evenodd"
+                    d="M8 2a.75.75 0 0 1 .75.75v8.69l3.22-3.22a.75.75 0 1 1 1.06 1.06l-4.5 4.5a.75.75 0 0 1-1.06 0l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.22 3.22V2.75A.75.75 0 0 1 8 2Z"
+                    clip-rule="evenodd"
+                />
+            </symbol>
         </svg>
 
         <div class="container px-5">
@@ -53,8 +65,14 @@
 
             <!-- start favorite musics part -->
 
-            <section class="favorite mt-5 pb-25">
-                <div class="size-7 bg-green-300 rounded-full mb-5"></div>
+            <section class="favorite mt-5 md:mt-15 pb-25">
+                <div
+                    class="bg-green-300 w-fit rounded-full text-gray-700 mb-5 md:mb-15 py-1 pl-3 pr-2 flex items-center gap-x-2"
+                >
+                    <p class="font-bold">favorite</p>
+                    <svg class="size-5"><use href="#arrow"></use></svg>
+                </div>
+
                 <div
                     class="favorite-container flex flex-wrap gap-y-3 justify-around"
                 >
@@ -63,101 +81,99 @@
             </section>
 
             <!-- finish favorite musics part -->
-
-            <!-- start progres handler -->
-
-            <section
-                class="controls bg-gray-300 backdrop-blur-50 fixed bottom-0 left-0 right-0 z-200"
-            >
-                <section class="detailes">
-                    <p class="song-name"></p>
-                </section>
-                <div class="flex items-center justify-around gap-5 px-5">
-                    <section class="times">
-                        <p class="current-time"></p>
-                    </section>
-                    <section
-                        class="progress-container w-screen h-2.5 bg-green-300 mx-auto rounded-full"
-                    >
-                        <div
-                            class="progress w-0 h-2.5 bg-green-400 cursor-pointer rounded-full"
-                        ></div>
-                    </section>
-                    <p class="duration">0.00</p>
-                </div>
-
-                <div class="flex justify-center items-center gap-2 text-white">
-                    <audio
-                        data-info="./public/audios/Masoud Sadeghloo - Therapist (128).mp3"
-                        class="audio"
-                        src="./public/audios/Masoud Sadeghloo - Therapist (128).mp3"
-                    ></audio>
-                    <div>
-                        <i
-                            ><svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                viewBox="0 0 24 24"
-                                fill="currentColor"
-                                class="cursor-pointer pervious-btn size-6 text-rose-400"
-                            >
-                                <path
-                                    d="M9.195 18.44c1.25.714 2.805-.189 2.805-1.629v-2.34l6.945 3.968c1.25.715 2.805-.188 2.805-1.628V8.69c0-1.44-1.555-2.343-2.805-1.628L12 11.029v-2.34c0-1.44-1.555-2.343-2.805-1.628l-7.108 4.061c-1.26.72-1.26 2.536 0 3.256l7.108 4.061Z"
-                                />
-                            </svg>
-                        </i>
-                    </div>
-                    <div class="play-btn">
-                        <i
-                            ><svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                viewBox="0 0 24 24"
-                                fill="currentColor"
-                                class="size-10 cursor-pointer text-green-400"
-                            >
-                                <path
-                                    fill-rule="evenodd"
-                                    d="M4.5 5.653c0-1.427 1.529-2.33 2.779-1.643l11.54 6.347c1.295.712 1.295 2.573 0 3.286L7.28 19.99c-1.25.687-2.779-.217-2.779-1.643V5.653Z"
-                                    clip-rule="evenodd"
-                                />
-                            </svg>
-                        </i>
-                    </div>
-                    <div class="hidden pause-btn">
-                        <i>
-                            <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                viewBox="0 0 24 24"
-                                fill="currentColor"
-                                class="cursor-pointer size-10 text-blue-400"
-                            >
-                                <path
-                                    fill-rule="evenodd"
-                                    d="M6.75 5.25a.75.75 0 0 1 .75-.75H9a.75.75 0 0 1 .75.75v13.5a.75.75 0 0 1-.75.75H7.5a.75.75 0 0 1-.75-.75V5.25Zm7.5 0A.75.75 0 0 1 15 4.5h1.5a.75.75 0 0 1 .75.75v13.5a.75.75 0 0 1-.75.75H15a.75.75 0 0 1-.75-.75V5.25Z"
-                                    clip-rule="evenodd"
-                                />
-                            </svg>
-                        </i>
-                    </div>
-                    <div>
-                        <i>
-                            <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                viewBox="0 0 24 24"
-                                fill="currentColor"
-                                class="next-btn cursor-pointer size-6 text-rose-400"
-                            >
-                                <path
-                                    d="M5.055 7.06C3.805 6.347 2.25 7.25 2.25 8.69v8.122c0 1.44 1.555 2.343 2.805 1.628L12 14.471v2.34c0 1.44 1.555 2.343 2.805 1.628l7.108-4.061c1.26-.72 1.26-2.536 0-3.256l-7.108-4.061C13.555 6.346 12 7.249 12 8.689v2.34L5.055 7.061Z"
-                                />
-                            </svg>
-                        </i>
-                    </div>
-                </div>
-            </section>
-
-            <!-- finish progres handler -->
-             
         </div>
+        <!-- start progres handler -->
+
+        <section
+            class="controls bg-gray-300 backdrop-blur-50 fixed bottom-0 left-0 right-0 z-200"
+        >
+            <section class="detailes">
+                <p class="song-name"></p>
+            </section>
+            <div class="flex items-center justify-around gap-5 px-5">
+                <section class="times">
+                    <p class="current-time"></p>
+                </section>
+                <section
+                    class="progress-container w-screen h-2.5 bg-green-300 mx-auto rounded-full"
+                >
+                    <div
+                        class="progress w-0 h-2.5 bg-green-400 cursor-pointer rounded-full"
+                    ></div>
+                </section>
+                <p class="duration">0.00</p>
+            </div>
+
+            <div class="flex justify-center items-center gap-2 text-white">
+                <audio
+                    data-info="./public/audios/Masoud Sadeghloo - Therapist (128).mp3"
+                    class="audio"
+                    src="./public/audios/Masoud Sadeghloo - Therapist (128).mp3"
+                ></audio>
+                <div>
+                    <i
+                        ><svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 24 24"
+                            fill="currentColor"
+                            class="cursor-pointer pervious-btn size-6 text-rose-400"
+                        >
+                            <path
+                                d="M9.195 18.44c1.25.714 2.805-.189 2.805-1.629v-2.34l6.945 3.968c1.25.715 2.805-.188 2.805-1.628V8.69c0-1.44-1.555-2.343-2.805-1.628L12 11.029v-2.34c0-1.44-1.555-2.343-2.805-1.628l-7.108 4.061c-1.26.72-1.26 2.536 0 3.256l7.108 4.061Z"
+                            />
+                        </svg>
+                    </i>
+                </div>
+                <div class="play-btn">
+                    <i
+                        ><svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 24 24"
+                            fill="currentColor"
+                            class="size-10 cursor-pointer text-green-400"
+                        >
+                            <path
+                                fill-rule="evenodd"
+                                d="M4.5 5.653c0-1.427 1.529-2.33 2.779-1.643l11.54 6.347c1.295.712 1.295 2.573 0 3.286L7.28 19.99c-1.25.687-2.779-.217-2.779-1.643V5.653Z"
+                                clip-rule="evenodd"
+                            />
+                        </svg>
+                    </i>
+                </div>
+                <div class="hidden pause-btn">
+                    <i>
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 24 24"
+                            fill="currentColor"
+                            class="cursor-pointer size-10 text-blue-400"
+                        >
+                            <path
+                                fill-rule="evenodd"
+                                d="M6.75 5.25a.75.75 0 0 1 .75-.75H9a.75.75 0 0 1 .75.75v13.5a.75.75 0 0 1-.75.75H7.5a.75.75 0 0 1-.75-.75V5.25Zm7.5 0A.75.75 0 0 1 15 4.5h1.5a.75.75 0 0 1 .75.75v13.5a.75.75 0 0 1-.75.75H15a.75.75 0 0 1-.75-.75V5.25Z"
+                                clip-rule="evenodd"
+                            />
+                        </svg>
+                    </i>
+                </div>
+                <div>
+                    <i>
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 24 24"
+                            fill="currentColor"
+                            class="next-btn cursor-pointer size-6 text-rose-400"
+                        >
+                            <path
+                                d="M5.055 7.06C3.805 6.347 2.25 7.25 2.25 8.69v8.122c0 1.44 1.555 2.343 2.805 1.628L12 14.471v2.34c0 1.44 1.555 2.343 2.805 1.628l7.108-4.061c1.26-.72 1.26-2.536 0-3.256l-7.108-4.061C13.555 6.346 12 7.249 12 8.689v2.34L5.055 7.061Z"
+                            />
+                        </svg>
+                    </i>
+                </div>
+            </div>
+        </section>
+
+        <!-- finish progres handler -->
 
         <script src="./public/app.js"></script>
     </body>
