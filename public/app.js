@@ -15,7 +15,7 @@ const progressContainer = $.querySelector(".progress-container");
 // need codding
 const songName = $.querySelector(".song-name");
 
-let isPlayin = false;
+let isPlaying = false;
 let index = 0;
 
 progressHandler();
@@ -57,7 +57,7 @@ function allmusicHandler() {
                     class="main-article relative bg-green-300 p-2 rounded-lg inline-block hover:scale-105 transition-all duration-300 pb-5.5 md:pb-8"
                     data-musicsrc="${item.audio}"
                     data-isfavorite="false"
-                    data-isplaying="false"
+                    data-isplayingg="false"
                     id="${item.id}"
                 >
                     <div
@@ -85,7 +85,7 @@ function allmusicHandler() {
                         <img
                             class="md:w-45 w-35 mx-auto rounded-md"
                             src="${item.img}"
-                            alt=""
+                            alt="${item.name}"
                         />
                     </div>
                     <div
@@ -120,8 +120,6 @@ function musicHandler(e) {
         e.target.classList.contains("music-cover") &&
         audio.dataset.info === selectedMusic
     ) {
-        audio.dataset.info = selectedMusic;
-        audio.src = selectedMusic;
         playHandler();
     } else if (
         e.target.classList.contains("music-cover") &&
@@ -129,7 +127,7 @@ function musicHandler(e) {
     ) {
         audio.dataset.info = selectedMusic;
         audio.src = selectedMusic;
-        isPlayin = false;
+        isPlaying = false;
         playHandler();
     } else if (e.target.classList.contains("favorite-btn")) {
         let check = e.target.parentElement.parentElement.dataset.isfavorite;
@@ -189,16 +187,14 @@ function coverHandler() {
 
         if (
             audio.dataset.info === item.dataset.musicsrc &&
-            !isPlayin === false
+            !isPlaying === false
         ) {
             item.querySelector(".pause-cover").classList.remove("hidden");
             item.querySelector(".play-cover").classList.add("hidden");
         } else if (
             audio.dataset.info === item.dataset.musicsrc &&
-            isPlayin === true
+            isPlaying === true
         ) {
-            console.log("gg");
-
             item.querySelector(".pause-cover").classList.add("hidden");
             item.querySelector(".play-cover").classList.remove("hidden");
         }
@@ -211,13 +207,13 @@ function coverHandler() {
         }
         if (
             audio.dataset.info === item.dataset.musicsrc &&
-            !isPlayin === false
+            !isPlaying === false
         ) {
             item.querySelector(".pause-cover").classList.remove("hidden");
             item.querySelector(".play-cover").classList.add("hidden");
         } else if (
             audio.dataset.info === item.dataset.musicsrc &&
-            isPlayin === true
+            isPlaying === true
         ) {
             item.querySelector(".pause-cover").classList.add("hidden");
             item.querySelector(".play-cover").classList.remove("hidden");
@@ -262,7 +258,7 @@ function favoriteHandler(id) {
                             <img
                                 class="md:w-45 w-35 mx-auto rounded-md"
                                 src="${item.img}"
-                                alt=""
+                                alt="${item.name}"
                             />
                         </div>
                         <div
@@ -292,15 +288,15 @@ function favoriteHandler(id) {
 }
 
 function playHandler() {
-    if (isPlayin) {
+    if (isPlaying) {
         audio.pause();
-        isPlayin = false;
+        isPlaying = false;
         playBtn.classList.remove("hidden");
         pauseBtn.classList.add("hidden");
         coverHandler();
     } else {
         audio.play();
-        isPlayin = true;
+        isPlaying = true;
         playBtn.classList.add("hidden");
         pauseBtn.classList.remove("hidden");
         coverHandler();
@@ -317,7 +313,7 @@ function nextHandler() {
                     if (item.id === index) {
                         audio.src = item.audio;
                         audio.dataset.info = item.audio;
-                        isPlayin = false;
+                        isPlaying = false;
                         playHandler();
                     }
                 }
@@ -327,7 +323,7 @@ function nextHandler() {
                     if (item.id === index) {
                         audio.src = item.audio;
                         audio.dataset.info = item.audio;
-                        isPlayin = false;
+                        isPlaying = false;
                         playHandler();
                     }
                 }
@@ -347,7 +343,7 @@ function perviousHandler() {
                     if (item.id === index) {
                         audio.src = item.audio;
                         audio.dataset.info = item.audio;
-                        isPlayin = false;
+                        isPlaying = false;
                         playHandler();
                     }
                 }
@@ -357,7 +353,7 @@ function perviousHandler() {
                     if (item.id === index) {
                         audio.src = item.audio;
                         audio.dataset.info = item.audio;
-                        isPlayin = false;
+                        isPlaying = false;
                         playHandler();
                     }
                 }
